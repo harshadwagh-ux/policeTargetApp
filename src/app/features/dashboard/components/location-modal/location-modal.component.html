@@ -1,0 +1,45 @@
+<p-dialog
+  [visible]="subject !== null"
+  [header]="subject?.name ?? 'Target location'"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '900px' }"
+  [breakpoints]="{ '900px': '96vw' }"
+  (onShow)="refreshMap()"
+  (onHide)="close.emit()"
+>
+  @if (subject; as target) {
+    <div class="location-meta">
+      <span>Live Location Tracking</span>
+      <strong
+        >Current: {{ target.currentLocation.latitude | coordinate }},
+        {{ target.currentLocation.longitude | coordinate }}</strong
+      >
+    </div>
+    <div class="location-layout">
+      <div
+        class="map-canvas"
+        leaflet
+        [leafletOptions]="mapOptions"
+        [leafletLayers]="mapLayers"
+      ></div>
+      <aside class="timeline">
+        <h3>Travel History</h3>
+        @for (point of target.travelHistory; track point.time) {
+          <article [class.current]="point.status === 'current'">
+            <span class="timeline-dot"></span>
+            <div>
+              <small>{{ point.time }}</small>
+              <strong>{{ point.name }}</strong>
+              <p>
+                {{ point.address }} · {{ point.latitude | coordinate }},
+                {{ point.longitude | coordinate }}
+              </p>
+            </div>
+          </article>
+        }
+      </aside>
+    </div>
+  }
+</p-dialog>

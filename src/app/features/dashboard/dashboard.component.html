@@ -1,0 +1,116 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="mini-badge">P</div>
+      <div><strong>NSC</strong><span>Control Room</span></div>
+    </div>
+    <nav>
+      <p-button label="Targets" icon="pi pi-th-large" [text]="true" class="nav-item active" />
+    </nav>
+    <div class="sidebar-status">
+      <span class="status-dot"></span>
+      <div><strong>System Online</strong><small>Secure connection</small></div>
+    </div>
+  </aside>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p>Operations Dashboard</p>
+        <h1>Target Watchlist</h1>
+      </div>
+      <div class="officer-menu">
+        <p-avatar
+          [label]="auth.officerName.slice(0, 1).toUpperCase()"
+          shape="square"
+          class="officer-avatar"
+        />
+        <div>
+          <strong>Officer {{ auth.officerName }}</strong
+          ><span>Active duty</span>
+        </div>
+        <app-theme-toggle />
+        <p-button [label]="'Log Out'" [text]="true" (onClick)="logout()" />
+      </div>
+    </header>
+
+    <section class="metrics">
+      <p-card styleClass="metric-card">
+        <div class="metric-content">
+          <div class="metric-icon red"><i class="pi pi-users"></i></div>
+          <div>
+            <span>Total Targets</span><strong>{{ store.subjects.length }}</strong>
+          </div>
+        </div>
+      </p-card>
+      <p-card styleClass="metric-card">
+        <div class="metric-content">
+          <div class="metric-icon amber"><i class="pi pi-exclamation-triangle"></i></div>
+          <div>
+            <span>High Risk</span><strong>{{ countByCategory('High') }}</strong>
+          </div>
+        </div>
+      </p-card>
+      <p-card styleClass="metric-card">
+        <div class="metric-content">
+          <div class="metric-icon blue"><i class="pi pi-eye"></i></div>
+          <div>
+            <span>Under Surveillance</span
+            ><strong>{{ countByStatus('Under Surveillance') }}</strong>
+          </div>
+        </div>
+      </p-card>
+      <p-card styleClass="metric-card">
+        <div class="metric-content">
+          <div class="metric-icon green"><i class="pi pi-check-circle"></i></div>
+          <div>
+            <span>In Custody</span><strong>{{ countByStatus('In Custody') }}</strong>
+          </div>
+        </div>
+      </p-card>
+    </section>
+
+    <app-target-table
+      [subjects]="store.subjects"
+      (details)="selectedSubject = $event"
+      (location)="openLocation($event)"
+      (edit)="openEdit($event)"
+      (delete)="deleteSubject = $event"
+      (add)="openAdd()"
+    >
+    </app-target-table>
+  </main>
+</div>
+
+<app-target-details-modal
+  [subject]="selectedSubject"
+  (close)="selectedSubject = null"
+  (location)="openLocation($event)"
+  (edit)="openEdit($event)"
+  (delete)="deleteSubject = $event"
+>
+</app-target-details-modal>
+
+@defer (when locationSubject !== null) {
+  <app-location-modal
+    [subject]="locationSubject"
+    (close)="locationSubject = null"
+  ></app-location-modal>
+}
+
+<app-target-editor-modal
+  [open]="editorOpen"
+  [subject]="editorSubject"
+  (close)="editorOpen = false"
+  (save)="saveEditor($event)"
+>
+</app-target-editor-modal>
+
+<app-delete-confirm-modal
+  [subject]="deleteSubject"
+  (cancel)="deleteSubject = null"
+  (confirm)="deleteConfirmed($event)"
+>
+</app-delete-confirm-modal>
+
+<p-toast position="top-right" />

@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Manrope', Arial, sans-serif;
+  color-scheme: light;
+  color: var(--p-text-color);
+  background: var(--app-page-background);
+  font-synthesis: none;
+
+  --app-page-background: var(--p-surface-50);
+  --app-surface: var(--p-content-background);
+  --app-surface-subtle: var(--p-surface-50);
+  --app-surface-hover: var(--p-content-hover-background);
+  --app-text: var(--p-text-color);
+  --app-text-muted: var(--p-text-muted-color);
+  --app-border: var(--p-content-border-color);
+  --app-border-subtle: var(--p-surface-100);
+  --app-primary: var(--p-primary-color);
+  --app-primary-contrast: var(--p-primary-contrast-color);
+  --app-primary-soft: var(--p-primary-50);
+  --app-sidebar: var(--p-surface-900);
+  --app-sidebar-muted: var(--p-surface-300);
+  --app-danger: var(--p-red-700);
+  --app-danger-soft: var(--p-red-50);
+  --app-warning: var(--p-amber-700);
+  --app-warning-soft: var(--p-amber-50);
+  --app-info: var(--p-blue-700);
+  --app-info-soft: var(--p-blue-50);
+  --app-success: var(--p-green-700);
+  --app-success-soft: var(--p-green-50);
+  --app-shadow: 0 24px 70px color-mix(in srgb, var(--p-surface-950) 16%, transparent);
+}
+
+.dark {
+  color-scheme: dark;
+  --app-page-background: var(--p-surface-950);
+  --app-surface-subtle: var(--p-surface-800);
+  --app-border-subtle: var(--p-surface-800);
+  --app-primary-soft: color-mix(in srgb, var(--p-primary-color) 16%, var(--p-surface-900));
+  --app-sidebar: var(--p-surface-950);
+  --app-sidebar-muted: var(--p-surface-400);
+  --app-danger: var(--p-red-300);
+  --app-danger-soft: color-mix(in srgb, var(--p-red-400) 16%, var(--p-surface-900));
+  --app-warning: var(--p-amber-300);
+  --app-warning-soft: color-mix(in srgb, var(--p-amber-400) 16%, var(--p-surface-900));
+  --app-info: var(--p-blue-300);
+  --app-info-soft: color-mix(in srgb, var(--p-blue-400) 16%, var(--p-surface-900));
+  --app-success: var(--p-green-300);
+  --app-success-soft: color-mix(in srgb, var(--p-green-400) 16%, var(--p-surface-900));
+  --app-shadow: 0 24px 70px color-mix(in srgb, var(--p-surface-950) 42%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+body {
+  color: var(--app-text);
+  background: var(--app-page-background);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+
+.sidebar p-button {
+  display: block;
+  width: 100%;
+}
+.sidebar p-button .p-button {
+  width: 100%;
+  justify-content: flex-start;
+  color: var(--app-sidebar-muted);
+}
+.sidebar p-button.nav-item.active .p-button {
+  color: var(--app-primary-contrast);
+  background: color-mix(in srgb, var(--app-primary) 24%, var(--app-sidebar));
+  box-shadow: inset 3px 0 var(--app-primary);
+}
+
+p-button.theme-toggle .p-button {
+  color: var(--app-text-muted);
+}
+
+p-button.theme-toggle .p-button:hover {
+  color: var(--app-text);
+  background: var(--app-surface-hover);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  color: var(--app-text);
+  background: var(--app-surface);
+}

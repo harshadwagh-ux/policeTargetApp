@@ -1,0 +1,112 @@
+<p-dialog
+  [visible]="open"
+  [header]="subject ? 'Edit Target' : 'Add New Target'"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '700px' }"
+  [breakpoints]="{ '700px': '95vw' }"
+  (onHide)="close.emit()"
+>
+  <form #targetForm="ngForm" (ngSubmit)="submit(targetForm)" class="editor-form" novalidate>
+    <label>
+      Full Name *
+      <input
+        pInputText
+        [(ngModel)]="form.name"
+        name="name"
+        required
+        minlength="2"
+        #name="ngModel"
+      />
+      @if (submitted && (name.invalid || !form.name.trim())) {
+        <small class="field-error">Enter a name with at least 2 characters.</small>
+      }
+    </label>
+    <label>Alias<input pInputText [(ngModel)]="form.alias" name="alias" /></label>
+    <label>
+      Age
+      <input
+        pInputText
+        [(ngModel)]="form.age"
+        name="age"
+        type="number"
+        required
+        min="1"
+        max="120"
+        #age="ngModel"
+      />
+      @if (submitted && age.invalid) {
+        <small class="field-error">Age must be between 1 and 120.</small>
+      }
+    </label>
+    <label
+      >Gender
+      <p-select
+        [(ngModel)]="form.gender"
+        name="gender"
+        [options]="genderOptions"
+        placeholder="Select gender"
+        required
+      />
+    </label>
+    <label>Nationality<input pInputText [(ngModel)]="form.nationality" name="nationality" /></label>
+    <label>
+      Phone
+      <input
+        pInputText
+        [(ngModel)]="form.phone"
+        name="phone"
+        type="tel"
+        pattern="[+0-9() -]{7,20}"
+        #phone="ngModel"
+      />
+      @if (submitted && phone.invalid) {
+        <small class="field-error">Enter a valid phone number.</small>
+      }
+    </label>
+    <label
+      >Risk Level
+      <p-select
+        [(ngModel)]="form.category"
+        name="category"
+        [options]="categoryOptions"
+        placeholder="Select risk"
+        required
+      />
+    </label>
+    <label
+      >Status
+      <p-select
+        [(ngModel)]="form.status"
+        name="status"
+        [options]="statusOptions"
+        placeholder="Select status"
+        required
+      />
+    </label>
+    <label class="wide">Photo URL<input pInputText [(ngModel)]="form.photo" name="photo" /></label>
+    <label class="wide"
+      >Operational Notes<textarea
+        pTextarea
+        [(ngModel)]="form.notes"
+        name="notes"
+        rows="3"
+      ></textarea>
+    </label>
+    <div class="editor-actions wide">
+      <p-button
+        type="button"
+        label="Cancel"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="close.emit()"
+      />
+      <p-button
+        type="submit"
+        [label]="subject ? 'Save Changes' : 'Add Target'"
+        icon="pi pi-check"
+      />
+    </div>
+  </form>
+</p-dialog>

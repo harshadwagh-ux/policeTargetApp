@@ -1,0 +1,40 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="brand-lockup">
+      <div class="badge-logo">POLICE</div>
+      <div><span>National Security Command</span><br /><strong>Officer Portal</strong></div>
+      <app-theme-toggle />
+    </div>
+    <div class="login-heading">
+      <p>Secure System Access</p>
+      <h1>Officer Login</h1>
+    </div>
+    <form (ngSubmit)="submit()" class="login-form">
+      <label
+        >Officer ID
+        <input
+          pInputText
+          appAutofocus
+          [(ngModel)]="officerId"
+          name="officerId"
+          placeholder="Enter officer ID"
+          autocomplete="username"
+      /></label>
+      <label
+        >Password
+        <input
+          pInputText
+          [(ngModel)]="password"
+          name="password"
+          type="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+      /></label>
+      @if (error) {
+        <p class="login-error">{{ error }}</p>
+      }
+      <p-button type="submit" label="Login Securely" [fluid]="true" />
+    </form>
+    <p class="demo-note">Demo access: enter any officer ID and password.</p>
+  </section>
+</main>

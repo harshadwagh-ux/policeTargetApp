@@ -1,0 +1,29 @@
+<p-dialog
+  [visible]="subject !== null"
+  header="Delete Target Record?"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '420px' }"
+  [breakpoints]="{ '500px': '95vw' }"
+  (onHide)="cancel.emit()"
+>
+  @if (subject; as target) {
+    <div class="confirm-content">
+      <div class="confirm-icon"><i class="pi pi-trash"></i></div>
+      <p>
+        Are you sure you want to delete <strong>{{ target.name }}</strong>? This action cannot be
+        undone.
+      </p>
+      <div class="confirm-actions">
+        <p-button label="Cancel" severity="secondary" [outlined]="true" (onClick)="cancel.emit()" />
+        <p-button
+          label="Delete Record"
+          icon="pi pi-trash"
+          severity="danger"
+          (onClick)="confirm.emit(target)"
+        />
+      </div>
+    </div>
+  }
+</p-dialog>

@@ -1,0 +1,74 @@
+<p-dialog
+  [visible]="subject !== null"
+  [header]="subject?.name ?? 'Target details'"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '620px' }"
+  [breakpoints]="{ '700px': '95vw' }"
+  (onHide)="close.emit()"
+>
+  @if (subject; as target) {
+    <div class="detail-content">
+      <div class="detail-hero">
+        <p-avatar [image]="target.photo" [ariaLabel]="target.name" shape="square" size="xlarge" />
+        <div class="detail-title">
+          <app-risk-tag [category]="target.category" [showRiskLabel]="true" />
+          <p>Alias: {{ target.alias }} · ID-{{ target.id }}</p>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <article>
+          <span>Age</span><strong>{{ target.age }} years</strong>
+        </article>
+        <article>
+          <span>Gender</span><strong>{{ target.gender }}</strong>
+        </article>
+        <article>
+          <span>Nationality</span><strong>{{ target.nationality }}</strong>
+        </article>
+        <article>
+          <span>Phone</span><strong>{{ target.phone }}</strong>
+        </article>
+        <article>
+          <span>Status</span><strong>{{ target.status }}</strong>
+        </article>
+        <article>
+          <span>Last Seen</span><strong>{{ target.lastSeen }}</strong>
+        </article>
+      </div>
+      <div class="detail-location">
+        <span class="location-icon"><i class="pi pi-map-marker"></i></span>
+        <div>
+          <small>Current Location</small><strong>{{ target.currentLocation.name }}</strong>
+          <p>{{ target.currentLocation.address }}</p>
+        </div>
+        <p-button
+          label="View Map"
+          icon="pi pi-map"
+          [text]="true"
+          (onClick)="location.emit(target)"
+        />
+      </div>
+      <div class="notes">
+        <span>Operational Notes</span>
+        <p>{{ target.notes }}</p>
+      </div>
+      <div class="modal-actions">
+        <p-button
+          label="Edit Record"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="edit.emit(target)"
+        />
+        <p-button
+          label="Delete Record"
+          icon="pi pi-trash"
+          severity="danger"
+          [text]="true"
+          (onClick)="delete.emit(target)"
+        />
+      </div>
+    </div>
+  }
+</p-dialog>

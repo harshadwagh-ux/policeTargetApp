@@ -44,6 +44,16 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## Map data
+
+The location dialog uses `@bluehalo/ngx-leaflet` with OpenStreetMap tiles, so it does not require a Google Maps API key. It does require an internet connection to load the map tiles. Travel points use mock latitude and longitude coordinates centered around Mumbai, and the map includes OpenStreetMap attribution.
+
+## Appearance
+
+The app uses Optimus UI Aura design tokens for both light and dark colors. It follows the operating system theme on startup; use the sun/moon button on the login screen or dashboard to switch themes.
+
+See [PROJECT_FLOW.md](./PROJECT_FLOW.md) for the component structure, application flow, and data ownership.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

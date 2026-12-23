@@ -1,0 +1,134 @@
+<section class="table-card">
+  <div class="table-toolbar">
+    <div class="search-box">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onFilterChange()"
+        placeholder="Search name, alias or ID"
+      />
+    </div>
+    <p-select
+      [(ngModel)]="statusFilter"
+      (ngModelChange)="onFilterChange()"
+      [options]="statusOptions"
+      optionLabel="label"
+      optionValue="value"
+      styleClass="status-filter"
+    >
+    </p-select>
+    <p-select
+      [(ngModel)]="categoryFilter"
+      (ngModelChange)="onFilterChange()"
+      [options]="categoryOptions"
+      optionLabel="label"
+      optionValue="value"
+      ariaLabel="Filter targets by risk level"
+    />
+    <p-select
+      [(ngModel)]="genderFilter"
+      (ngModelChange)="onFilterChange()"
+      [options]="genderOptions"
+      optionLabel="label"
+      optionValue="value"
+      ariaLabel="Filter targets by gender"
+    />
+    <p-select
+      [(ngModel)]="sortBy"
+      (ngModelChange)="onFilterChange()"
+      [options]="sortOptions"
+      optionLabel="label"
+      optionValue="value"
+      ariaLabel="Sort targets by"
+    />
+    <p-button
+      [label]="sortDirection === 'asc' ? 'Ascending' : 'Descending'"
+      [text]="true"
+      (onClick)="toggleSortDirection()"
+    />
+    <p-button
+      label="Export CSV"
+      icon="pi pi-download"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="exportCsv()"
+    />
+    <p-button label="Add Target" icon="pi pi-plus" (onClick)="add.emit()" />
+  </div>
+
+  <div class="table-wrap">
+    <p-table
+      [value]="filteredSubjects"
+      [tableStyle]="{ 'min-width': '800px' }"
+      [paginator]="true"
+      [rows]="pageSize"
+      [first]="pageIndex * pageSize"
+      [alwaysShowPaginator]="true"
+      [showCurrentPageReport]="true"
+      [currentPageReportTemplate]="pageReport"
+      (onPage)="onPageChange($event)"
+    >
+      <ng-template #header>
+        <tr>
+          <th>Subject</th>
+          <th>Risk</th>
+          <th>Status</th>
+          <th>Last Seen</th>
+          <th>Location</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-subject>
+        <tr (click)="details.emit(subject)">
+          <td>
+            <div class="subject-cell">
+              <p-avatar [image]="subject.photo" shape="square" size="large" />
+              <div>
+                <strong>{{ subject.name }}</strong><span
+                  >{{ subject.alias }} · ID-{{ subject.id }}</span
+                >
+              </div>
+            </div>
+          </td>
+          <td><app-risk-tag [category]="subject.category" /></td>
+          <td><p-tag [value]="subject.status" [severity]="statusSeverity(subject.status)" /></td>
+          <td>{{ subject.lastSeen }}</td>
+          <td (click)="$event.stopPropagation()">
+            <p-button
+              [label]="subject.currentLocation.name"
+              icon="pi pi-map-marker"
+              [text]="true"
+              (onClick)="location.emit(subject)"
+            >
+            </p-button>
+          </td>
+          <td (click)="$event.stopPropagation()">
+            <div class="row-actions">
+              <p-button
+                label="Edit"
+                icon="pi pi-pencil"
+                [text]="true"
+                [rounded]="true"
+                (onClick)="edit.emit(subject)"
+              />
+              <p-button
+                label="Delete"
+                icon="pi pi-trash"
+                severity="danger"
+                [text]="true"
+                [rounded]="true"
+                (onClick)="delete.emit(subject)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6" class="empty-state">No targets match this search.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</section>
