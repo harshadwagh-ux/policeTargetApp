@@ -8,7 +8,8 @@ import { ThemeService } from '../../../services/theme.service';
   imports: [ButtonModule],
   template: `
     <p-button
-      [label]="theme.isDark ? 'Light' : 'Dark'"
+      class="theme-toggle"
+      [icon]="theme.isDark ? 'pi pi-sun' : 'pi pi-moon'"
       [text]="true"
       [rounded]="true"
       [ariaLabel]="theme.isDark ? 'Switch to light theme' : 'Switch to dark theme'"

@@ -4,13 +4,12 @@ import { ButtonModule } from '@openng/optimus-ui/button';
 import { InputTextModule } from '@openng/optimus-ui/inputtext';
 import { Router } from '@angular/router';
 import { AutofocusDirective } from '../../../shared/directives/autofocus.directive';
-import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, ButtonModule, InputTextModule, AutofocusDirective, ThemeToggleComponent],
+  imports: [FormsModule, ButtonModule, InputTextModule, AutofocusDirective],
   styleUrl: './login.component.scss',
   templateUrl: './login.component.html',
 })
